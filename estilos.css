@@ -1,0 +1,44 @@
+* { box-sizing: border-box; }
+body { margin: 0; background: #f5f5ee; color: #153c35; font: 16px system-ui,sans-serif; }
+main { width: min(1060px, 92%); margin: 4vh auto; }
+header, p { display: flex; align-items: center; justify-content: space-between; }
+header { padding-bottom: 20px; border-bottom: 1px solid #ccd6ce; }
+span { font-size: 26px; vertical-align: middle; }
+time, label { font-size: 14px; }
+h1 { font-size: clamp(30px,5vw,54px); letter-spacing: -.05em; }
+h2 { font-size: 21px; }
+form, .fila { display: grid; gap: 20px; align-items: start; }
+form { grid-template-columns: 2fr 1fr; }
+section, aside { background: white; border-radius: 18px; padding: 28px; min-width: 0; }
+aside { background: #113f37; color: white; }
+aside h2 { margin-top: 0; }
+.fila { grid-template-columns: 2fr .8fr 1.2fr auto; align-items: end; gap: 10px; margin-bottom: 18px; }
+.fila:only-child button { visibility: hidden; }
+input, button { border-radius: 8px; padding: 11px; font: 16px system-ui; }
+input { display: block; margin-top: 6px; width: 100%; border: 1px solid #ccd6ce; color: #153c35; }
+button { cursor: pointer; background: #e4f3ea; color: #153c35; border: 0; font-weight: 600; }
+button:hover { filter: brightness(.93); }
+.fila button { background: transparent; color: #923c32; font-size: 20px; }
+aside label { display: flex; align-items: center; justify-content: space-between; }
+aside input { width: 100px; }
+hr { border: none; border-top: 1px solid #ffffff50; margin: 24px 0; }
+#total { display: block; font-size: 32px; margin: 6px 0 24px; overflow-wrap: anywhere; }
+aside button { width: 100%; background: #cbf487; }
+@media (max-width: 900px) { form { grid-template-columns: 1fr; } }
+@media (max-width: 610px) {
+  section, aside { padding: 16px; }
+  .fila { grid-template-columns: 1fr 1.4fr auto; }
+  .fila label:first-child { grid-column: 1/-1; }
+}
+@media print {
+  button { display: none; }
+  aside { color: black; break-inside: avoid; }
+  form { display: block; }
+  .fila { break-inside: avoid; grid-template-columns: 2fr 1fr 1fr; }
+  input { border: none; padding: 0; }
+}
+@media print {
+  .fila label:first-child { grid-column: auto; }
+  input { display: none; }
+  label::after { content: attr(data-valor); display: block; overflow-wrap: anywhere; font-weight: bold; }
+}

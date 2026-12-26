@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cotizador comercial</title>
+  <link rel="stylesheet" href="estilos.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main>
+    <header><strong><span>◩</span> Estudio Norte</strong><time></time></header>
+    <h1>Cotización comercial</h1>
+    <form>
+      <section>
+        <label>Cliente<input required maxlength="60" value="Café Alameda"></label>
+        <h2>Servicios</h2>
+        <div id="servicios"></div>
+        <button type="button" id="agregar">＋ Agregar servicio</button>
+      </section>
+      <aside>
+        <h2>Resumen</h2>
+        <p>Subtotal <output id="subtotal"></output></p>
+        <label>IVA (%)<input id="iva" type="number" required min="0" max="100" step="0.01" value="16"></label>
+        <p>Impuesto <output id="impuesto"></output></p>
+        <hr>
+        Total en MXN
+        <output aria-live="polite" id="total"></output>
+        <button>Imprimir o guardar PDF</button>
+      </aside>
+    </form>
+  </main>
+  <template>
+    <div class="fila">
+      <label>Concepto<input required maxlength="60" pattern=".*\S.*"></label>
+      <label>Cantidad<input type="number" required min="1" max="9999" value="1"></label>
+      <label>Precio unitario<input type="number" required min="0" max="9999999" step="0.01"></label>
+      <button type="button" aria-label="Eliminar servicio">×</button>
+    </div>
+  </template>
+</body>
+</html>
