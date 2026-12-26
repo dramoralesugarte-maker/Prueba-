@@ -1,7 +1,7 @@
 const buscar = selector => document.querySelector(selector);
 const servicios = buscar('#servicios');
-const formato = new Intl.NumberFormat('es-MX', { style: 'currency', currency: 'MXN' });
-buscar('time').textContent = new Date().toLocaleDateString('es-MX', { dateStyle: 'long' });
+const formato = new Intl.NumberFormat('es-PE', { style: 'currency', currency: 'PEN' });
+buscar('time').textContent = new Date().toLocaleDateString('es-PE', { dateStyle: 'long' });
 
 function calcular() {
   let subtotal = 0;
